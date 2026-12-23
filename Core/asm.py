@@ -161,16 +161,38 @@ def wait(n):
   else:
     comment = None
   assert n >= 0
-  if n > 4:
-    n -= 1
-    ld(n//2 - 1)
-    comment = C(comment)
-    bne(_romSize & 255)
-    suba(1)
-    n = n % 2
-  while n > 0:
+
+  if n == 3:
+    bra(pc() + 1); C(comment)
     nop()
-    n -= 1
+  elif n == 4:
+    bra(pc() + 1); C(comment)
+    nop()
+  elif n == 5:
+    bra(pc() + 1); C(comment)
+    bra(pc() + 1)
+    nop()
+  elif n == 6:
+    bra(pc() + 1); C(comment)
+    bra(pc() + 1)
+    nop()
+    nop()
+  elif n == 8:
+    bra(pc() + 2); C(comment)
+    bra(pc() - 1)
+    bra(pc() + 1)
+    nop()
+  else:
+    if n > 4:
+      n -= 1
+      ld(n//2 - 1)
+      comment = C(comment)
+      bne(_romSize & 255)
+      suba(1)
+      n = n % 2
+    while n > 0:
+      nop()
+      n -= 1
 
 def pc():
   """Current ROM address"""
